@@ -1,0 +1,16 @@
+{% extends 'employee/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1 class="mb-4">Welcome to Employee Payroll & Attendance System</h1>
+    <p class="lead mb-5">Manage employees, track attendance, and generate payroll efficiently.</p>
+
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+        <a href="{% url 'employee_list' %}" class="btn btn-primary btn-lg">Employee List</a>
+        <a href="{% url 'attendance' %}" class="btn btn-success btn-lg">Attendance</a>
+        <a href="{% url 'payroll' %}" class="btn btn-warning btn-lg">Payroll</a>
+    </div>
+</div>
+{% endblock %}
