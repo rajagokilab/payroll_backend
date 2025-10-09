@@ -23,8 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-$k@vy)k^7e!_*j_7-zz7au6u))kuke%)w#yz&l&z&20m+_7hjx'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
-
+DEBUG = True
 ALLOWED_HOSTS = ['*']
 
 LOGIN_URL = '/login/'           # Redirects to login page if not logged in
@@ -75,6 +74,21 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'payroll_system.wsgi.application'
 
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Static files settings
+STATIC_URL = '/static/'
+
+# Where your project-specific static files live
+STATICFILES_DIRS = [
+    BASE_DIR / 'employee' / 'static',  # your app static files
+]
+
+# Where collectstatic will copy all static files (for production)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
@@ -89,7 +103,7 @@ DATABASES = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'myshop_db',
+        'NAME': 'payroll_db',
         'USER': 'root',
         'PASSWORD': '123456',
         'HOST': 'localhost',

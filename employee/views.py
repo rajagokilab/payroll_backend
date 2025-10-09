@@ -53,20 +53,26 @@ def employee_list(request):
 @staff_member_required
 def attendance_view(request):
     employees = Employee.objects.all()
-    attendance_records = Attendance.objects.all().order_by('-date')
+    attendance_records = Attendance.objects.all().order_by('-date', 'employee')
 
     if request.method == "POST":
-        selected_date = request.POST['date']
-        for emp in employees:
-            status = request.POST.get(f'status_{emp.id}')
-            if status:
-                Attendance.objects.update_or_create(
-                    employee=emp,
-                    date=selected_date,
-                    defaults={'status': status}
-                )
-        messages.success(request, f"Attendance saved for {selected_date}")
-        return redirect('attendance')
+        employee_id = request.POST.get('employee')
+        selected_date = request.POST.get('date')
+        status = request.POST.get('status')
+
+        if employee_id and selected_date and status:
+            # Avoid duplicate entry for same employee and date
+            attendance, created = Attendance.objects.update_or_create(
+                employee_id=employee_id,
+                date=selected_date,
+                defaults={'status': status}
+            )
+            if created:
+                messages.success(request, "Attendance marked successfully.")
+            else:
+                messages.success(request, "Attendance updated successfully.")
+
+        return redirect('attendance')  # Ensure this matches your URL name
 
     return render(request, 'employee/attendance.html', {
         'employees': employees,
