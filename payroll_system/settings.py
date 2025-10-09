@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-$k@vy)k^7e!_*j_7-zz7au6u))kuke%)w#yz&l&z&20m+_7hjx'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 ALLOWED_HOSTS = ['*']
 
 LOGIN_URL = '/login/'           # Redirects to login page if not logged in
