@@ -145,7 +145,16 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+
+# Where your app-specific static files live
+STATICFILES_DIRS = [
+    BASE_DIR / 'employee' / 'static',  # adjust if your files are here
+]
+
+# Where collectstatic will put all static files (for production)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
